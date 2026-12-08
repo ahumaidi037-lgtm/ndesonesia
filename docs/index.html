@@ -1076,7 +1076,7 @@ Z.titan=1;Z.msg='👹 TITAN ZOMBI MUNCUL! Semua siaga!';Z.msgT=360}
 function zStartWave(test){Z.shn=Z.shn||0;Z.active=1;Z.total=test?90:160;Z.spawned=0;Z.timer=0;Z.kills=0;Z.rep=0;Z.titan=0;Z.titanAt=0;Z.msg='⚠️ SERANGAN ZOMBI! Tentara ke pagar!';Z.msgT=320;zSpawnGroup(12)}
 function zStop(){Z.list=[];Z.alive=[];Z.bul=[];Z.active=0;Z.rep=0;Z.titan=0;Z.titanAt=0;for(const k in WALL)for(let i=0;i<WALL[k].length;i++)WALL[k][i]=WL;for(const k in BD)BD[k].hp=BD[k].max;N.forEach(o=>{o.hurt=0;o.med=null;if(o.sh){o.sh=0;o.x=BKD.x;o.y=BKD.y+22;unstick(o)}});Z.shn=0;unstick(P);Z.msg='Serangan dihentikan';Z.msgT=120}
 function zBreach(o){let best=null,bd=1e9;for(const g of SEG){if(WALL[g.side][g.idx]>0)continue;const ix=g.side=='w'?120:g.side=='e'?-120:0,iy=g.side=='n'?120:g.side=='s'?-120:0,px=g.cx+ix,py=g.cy+iy,d=Math.hypot(px-o.x,py-o.y);if(d<bd){bd=d;best={x:px,y:py}}}return best}
-function zShoot(o,z,f){o.fl=5;const op=!!o.kades,hit=op||Math.random()<(f==1?.72:f==2?.62:.7);Z.bul.push({x0:o.x,y0:o.y,z0:f==3?135:14,x1:z.x,y1:z.y,t:op?10:7,h:hit});if(hit){z.hp-=op?Math.max(9999,z.hp):1;z.hit=8;if(z.hp<=0&&!z.dead){z.dead=1;z.dt=0;Z.kills++;if(z.tt){Z.msg=op?'👑 KADES AGUNG MENGALAHKAN TITAN!':'🎉 TITAN TUMBANG!';Z.msgT=360}}}if(o.t<=0&&Math.random()<.08){o.s=op?'KEKUATAN KADEs AGUNG!':['Tembak!','Siap!','Jangan tembus!'][Math.floor(Math.random()*3)];o.t=op?18:70}}
+function zShoot(o,z,f){o.fl=5;const hit=Math.random()<(f==1?.72:f==2?.62:.7);Z.bul.push({x0:o.x,y0:o.y,z0:f==3?135:14,x1:z.x,y1:z.y,t:7,h:hit});if(hit){z.hp-=1;z.hit=8;if(z.hp<=0&&!z.dead){z.dead=1;z.dt=0;Z.kills++;if(z.tt){Z.msg='🎉 TITAN TUMBANG!';Z.msgT=360}}}if(o.t<=0&&Math.random()<.08){o.s=['Tembak!','Siap!','Jangan tembus!'][Math.floor(Math.random()*3)];o.t=70}}
 function zHurt(o,msg){if(o.hurt>0)return;o.hurt=1;o.hurtT=0;o.g=null;o.m=0;o.s=msg||'Aduh!';o.t=120}
 function zHud(){const el=document.getElementById('zcard');if(!el)return;let t,al=0;
 let hu=0;for(const o of N)if(o.hurt>0)hu++;
@@ -1110,7 +1110,7 @@ Z.bul=Z.bul.filter(b=>--b.t>0);
 if(Z.active&&Z.spawned>=Z.total&&Z.titan&&!Z.alive.length){Z.active=0;Z.repT=2400;Z.rep=1;Z.msg='✅ Desa aman! Zombi dikalahkan: '+Z.kills+'. Dokter dan tukang mulai bekerja';Z.msgT=420}
 if(Z.rep){if(Z.repT>0)Z.repT--;else{let all=1;for(const k in WALL)for(let i=0;i<WALL[k].length;i++){const was=WALL[k][i];if(was<WL){const nv=Math.min(WL,was+.15);WALL[k][i]=nv;if(was<=0&&nv>0)wallFixed();all=0}}for(const k in BD){const b=BD[k];if(b.hp<b.max){b.hp=Math.min(b.max,b.hp+.15);all=0}}if(all)Z.rep=0}}
 if(P.warga){const f=fgOf(P);
-if(P.kades){P.cd=(P.cd||0)-1;if(P.cd<=0&&Z.alive.length){let b=null,bd=Infinity;for(const z of Z.alive){const d=Math.hypot(z.x-P.x,z.y-P.y);if(d<bd){bd=d;b=z}}if(b){zShoot(P,b,1);P.cd=4}else P.cd=0}
+if(P.kades){P.cd=(P.cd||0)-1;if(P.cd<=0&&Z.alive.length){let b=null,bd=320;for(const z of Z.alive){const d=Math.hypot(z.x-P.x,z.y-P.y);if(d<bd){bd=d;b=z}}if(b){zShoot(P,b,1);P.cd=44}else P.cd=0}
 /* Kades Agung memiliki seluruh kemampuan: menyembuhkan dan memperbaiki desa secara otomatis. */
 for(const o of N){if(o.hurt>0&&!o.hide&&!o.gh){o.hurt=0;o.hurtT=0;o.med=null;o.s='Kades Agung menyembuhkanmu!';o.t=100;Z.heals++}}
 for(const k in BD){const b=BD[k];if(b.hp<b.max)b.hp=Math.min(b.max,b.hp+12)}
