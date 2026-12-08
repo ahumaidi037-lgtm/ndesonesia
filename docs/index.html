@@ -1018,10 +1018,10 @@ return{x:x0,y:y0,tx:tx,ty:ty}}
 function zAlong(side){return side<2?500+Math.random()*(VX1-1000):side==2?500+Math.random()*2200:500+Math.random()*3000}
 function zSpawnGroup(n){const side=zSide(),al=zAlong(side);
 for(let k=0;k<n;k++){const pl=zPlace(side,al+(Math.random()-.5)*260,90+Math.random()*110);
-Z.list.push({zb:1,x:pl.x,y:pl.y,c:ZCL[Math.floor(Math.random()*6)],hd:'',hp:3,mhp:3,sp:.38+Math.random()*.24,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:Math.random()<.3})}
+Z.list.push({zb:1,x:pl.x,y:pl.y,c:ZCL[Math.floor(Math.random()*6)],hd:'',hp:3,mhp:3,sp:2.55+Math.random()*.45,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:Math.random()<.3})}
 Z.spawned+=n}
 function zSpawnTitan(){const side=zSide(),pl=zPlace(side,1200+Math.random()*(side<2?VX1-2400:side==2?1200:2000),170);
-Z.list.push({zb:1,tt:1,sc:3.2,x:pl.x,y:pl.y,c:'#3a2a2a',hd:'',hp:TITAN_HP,mhp:TITAN_HP,sp:.3,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:1});
+Z.list.push({zb:1,tt:1,sc:3.2,x:pl.x,y:pl.y,c:'#3a2a2a',hd:'',hp:TITAN_HP,mhp:TITAN_HP,sp:3.35,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:1});
 Z.titan=1;Z.msg='👹 TITAN ZOMBI MUNCUL! Semua siaga!';Z.msgT=360}
 function zStartWave(test){Z.shn=Z.shn||0;Z.active=1;Z.total=test?90:160;Z.spawned=0;Z.timer=0;Z.kills=0;Z.rep=0;Z.titan=0;Z.titanAt=0;Z.msg='⚠️ SERANGAN ZOMBI! Tentara ke pagar!';Z.msgT=320;zSpawnGroup(12)}
 function zStop(){Z.list=[];Z.alive=[];Z.bul=[];Z.active=0;Z.rep=0;Z.titan=0;Z.titanAt=0;for(const k in WALL)for(let i=0;i<WALL[k].length;i++)WALL[k][i]=WL;for(const k in BD)BD[k].hp=BD[k].max;N.forEach(o=>{o.hurt=0;o.med=null;if(o.sh){o.sh=0;o.x=BKD.x;o.y=BKD.y+22;unstick(o)}});Z.shn=0;unstick(P);Z.msg='Serangan dihentikan';Z.msgT=120}
