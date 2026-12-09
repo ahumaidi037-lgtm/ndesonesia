@@ -221,14 +221,14 @@ function render(t){const sah=D.filter(d=>d.s).length,X='<div class="xb" data-act
 if(t=='info')return X+'<h3>Info Desa</h3><div class="grid"><div><b>'+TOTAL+'</b>Total warga</div><div><b>'+sah+'</b>Warga sah</div><div><b>'+Math.max(0,TOTAL-sah)+'</b>Belum sah</div><div><b>'+HS.length+'</b>Rumah warga</div><div><b>'+FAC.length+'</b>Fasilitas</div><div><b style="font-size:13px">'+document.getElementById('tm').textContent+'</b>Waktu desa</div></div><p><b>Jabatan & profesi:</b><br>👑 Kades Agung — Kepala Desa<br>'+D.filter(d=>d.r).map(d=>roleOf(d.r).ic+' '+esc(d.n)+' — '+esc(d.r)).join('<br>')+'</p><p><b>Cara bermain:</b> geser joystick atau pakai WASD/panah untuk berjalan. Ketuk tanah untuk berjalan ke sana. Seret satu jari untuk menggeser peta, cubit dua jari atau tombol + / − untuk zoom, tombol 🎯 untuk kembali ke karaktermu, tombol Jauh untuk melihat seluruh desa.</p><p><b>Peta:</b> desa berbentuk persegi panjang dengan satu gapura di selatan. Jalan raya dan rel kereta mengelilingi desa di luar gapura.</p><p><b>Aturan desa:</b> nama warga dan bangunan yang sudah ada tidak dibuat lagi.</p>';
 if(t=='warga')return X+'<h3>Warga Sah ('+HS.length+')</h3><input id="q" placeholder="Cari nama atau profesi..." autocomplete="off"><div id="wl">'+wlist('')+'</div>';
 if(t=='fasilitas')return X+'<h3>Fasilitas & Bangunan</h3>'+FAC.map((f,i)=>'<div class="row"><span>'+esc(f[0])+'<small>'+esc(f[1])+'</small></span><button data-f="'+i+'">Ke sini</button></div>').join('');
-return X+'<h3>Kartu Warga</h3><p>Status: <b>'+(P.warga?'Warga · '+esc(P.nm):(P.nm?'Pengunjung · '+esc(P.nm):'Pengunjung'))+'</b>'+(P.warga&&P.r?'<br>Profesi: <b>'+esc(P.r)+'</b>':'')+'</p><button data-act="ganti">Ganti karakter</button>'+(P.warga?'':'<input id="nm" maxlength="16" placeholder="Nama panggilanmu" value="'+esc(P.nm)+'" style="margin-top:10px"><button data-act="save">Simpan nama</button>')+'<h3 style="margin-top:16px">Serangan Zombi</h3><p>Zombi muncul di luar pagar setiap 3 jam: 06.00, 09.00, 12.00, 15.00, 18.00, 21.00, dan 24.00. Tentara menembak dari dalam pagar, polisi menjaga yang menembus. Warga yang terluka diobati dokter dan suster, pagar dan bangunan yang rusak diperbaiki tukang. Zombi terakhir adalah Titan.</p><button data-act="zspawn">Panggil serangan sekarang</button> <button data-act="ztitan">Panggil Titan</button> <button data-act="zstop" class="off">Hentikan</button><h3 style="margin-top:16px">Waktu</h3><div class="seg"><button data-act="t:auto" class="'+(JOV===null?'':'off')+'">Otomatis</button><button data-act="t:day" class="'+(JOV===12?'':'off')+'">Siang</button><button data-act="t:night" class="'+(JOV===21?'':'off')+'">Malam</button></div><p style="color:#7a6a4a;font-size:12px">Nama tersimpan di perangkat ini saja. Login KTP dan chat online sungguhan butuh server terpisah.</p>'}
+return X+'<h3>Kartu Warga</h3><p>Status: <b>'+(P.warga?'Warga · '+esc(P.nm):(P.nm?'Pengunjung · '+esc(P.nm):'Pengunjung'))+'</b>'+(P.warga&&P.r?'<br>Profesi: <b>'+esc(P.r)+'</b>':'')+'</p><button data-act="ganti">Ganti karakter</button>'+(P.warga?'':'<input id="nm" maxlength="16" placeholder="Nama panggilanmu" value="'+esc(P.nm)+'" style="margin-top:10px"><button data-act="save">Simpan nama</button>')+'<h3 style="margin-top:16px">Serangan Zombi</h3><p>Zombi muncul di luar pagar setiap 3 jam: 06.00, 09.00, 12.00, 15.00, 18.00, 21.00, dan 24.00. Polisi dan tentara bersama-sama menyerang semua zombi yang datang. Warga yang terluka diobati dokter dan suster, pagar dan bangunan yang rusak diperbaiki tukang. Serangan dapat memunculkan 10 Titan yang menghancurkan bangunan.</p><button data-act="zspawn">Panggil serangan sekarang</button> <button data-act="ztitan">Panggil 10 Titan</button> <button data-act="zstop" class="off">Hentikan</button><h3 style="margin-top:16px">Waktu</h3><div class="seg"><button data-act="t:auto" class="'+(JOV===null?'':'off')+'">Otomatis</button><button data-act="t:day" class="'+(JOV===12?'':'off')+'">Siang</button><button data-act="t:night" class="'+(JOV===21?'':'off')+'">Malam</button></div><p style="color:#7a6a4a;font-size:12px">Nama tersimpan di perangkat ini saja. Login KTP dan chat online sungguhan butuh server terpisah.</p>'}
 function openTab(t){navB.forEach(b=>b.classList.toggle('on',b.dataset.t==t));if(t=='peta'){panel.style.display='none';return}panel.style.display='block';panel.innerHTML=render(t);panel.scrollTop=0}
 navB.forEach(b=>b.onclick=()=>openTab(b.dataset.t));
 panel.addEventListener('input',e=>{if(e.target.id=='q')document.getElementById('wl').innerHTML=wlist(e.target.value)});
 panel.addEventListener('click',e=>{const el=e.target.closest('[data-act],[data-h],[data-f]');if(!el)return;
 if(el.dataset.h!==undefined){const h=HS[+el.dataset.h],cs=[[h.x+60,h.y+26],[h.x-26,h.y-20],[h.x+150,h.y-20],[h.x+60,h.y-96]],s=cs.find(p=>!bl(p[0],p[1]))||cs[0];goTo(s[0],s[1]);return}
 if(el.dataset.f!==undefined){const f=FAC[+el.dataset.f];safeGo(f[2],f[3]);return}
-const a=el.dataset.act;if(a=='close')openTab('peta');else if(a=='ganti'){openTab('peta');gshow()}else if(a=='zspawn'){zStartWave(1);openTab('peta')}else if(a=='ztitan'){if(!Z.active)zStartWave(1);zSpawnTitan();openTab('peta')}else if(a=='zstop'){zStop();openTab('akun')}
+const a=el.dataset.act;if(a=='close')openTab('peta');else if(a=='ganti'){openTab('peta');gshow()}else if(a=='zspawn'){zStartWave(1);openTab('peta')}else if(a=='ztitan'){if(!Z.active)zStartWave(1);if(!Z.titan)zSpawnTitanGroup(10);openTab('peta')}else if(a=='zstop'){zStop();openTab('akun')}
 else if(a=='save'){setNm(document.getElementById('nm').value.trim());openTab('akun')}
 else if(a=='t:auto'){JOV=null;openTab('akun')}else if(a=='t:day'){JOV=12;openTab('akun')}else if(a=='t:night'){JOV=21;openTab('akun')}});
 /* ===== WAKTU ===== */
@@ -1070,9 +1070,10 @@ function zSpawnGroup(n){const side=zSide(),al=zAlong(side);
 for(let k=0;k<n;k++){const pl=zPlace(side,al+(Math.random()-.5)*260,90+Math.random()*110);
 Z.list.push({zb:1,x:pl.x,y:pl.y,c:ZCL[Math.floor(Math.random()*6)],hd:'',hp:18,mhp:18,sp:2.55+Math.random()*.45,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:Math.random()<.3})}
 Z.spawned+=n}
-function zSpawnTitan(){const side=zSide(),pl=zPlace(side,1200+Math.random()*(side<2?VX1-2400:side==2?1200:2000),170);
-Z.list.push({zb:1,tt:1,sc:3.2,x:pl.x,y:pl.y,c:'#3a2a2a',hd:'',hp:TITAN_HP,mhp:TITAN_HP,sp:3.35,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:1});
-Z.titan=1;Z.msg='👹 TITAN ZOMBI MUNCUL! Semua siaga!';Z.msgT=360}
+function zSpawnTitan(sideArg){const side=sideArg===undefined?zSide():sideArg,al=zAlong(side),pl=zPlace(side,al,170);
+Z.list.push({zb:1,tt:1,sc:3.2,x:pl.x,y:pl.y,c:'#3a2a2a',hd:'',hp:TITAN_HP,mhp:TITAN_HP,sp:3.35,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:1,wallTarget:null,buildingTarget:null});
+Z.titan=1}
+function zSpawnTitanGroup(count=10){for(let i=0;i<count;i++)zSpawnTitan(i%4);Z.msg='👹 10 TITAN MUNCUL! Lindungi desa!';Z.msgT=420}
 function zStartWave(test){Z.shn=Z.shn||0;Z.active=1;Z.total=test?90:160;Z.spawned=0;Z.timer=0;Z.kills=0;Z.rep=0;Z.titan=0;Z.titanAt=0;Z.msg='⚠️ SERANGAN ZOMBI! Tentara ke pagar!';Z.msgT=320;zSpawnGroup(12)}
 function zStop(){Z.list=[];Z.alive=[];Z.bul=[];Z.active=0;Z.rep=0;Z.titan=0;Z.titanAt=0;for(const k in WALL)for(let i=0;i<WALL[k].length;i++)WALL[k][i]=WL;for(const k in BD)BD[k].hp=BD[k].max;N.forEach(o=>{o.hurt=0;o.med=null;if(o.sh){o.sh=0;o.x=BKD.x;o.y=BKD.y+22;unstick(o)}});Z.shn=0;unstick(P);Z.msg='Serangan dihentikan';Z.msgT=120}
 function zBreach(o){let best=null,bd=1e9;for(const g of SEG){if(WALL[g.side][g.idx]>0)continue;const ix=g.side=='w'?120:g.side=='e'?-120:0,iy=g.side=='n'?120:g.side=='s'?-120:0,px=g.cx+ix,py=g.cy+iy,d=Math.hypot(px-o.x,py-o.y);if(d<bd){bd=d;best={x:px,y:py}}}return best}
@@ -1083,54 +1084,61 @@ if(z.y>=3984&&z.y<=4026&&Math.abs(z.y-4004)<dist){side='s';idx=sIdx(z.x);dist=Ma
 if(z.x>=374&&z.x<=416&&Math.abs(z.x-396)<dist){side='w';idx=Math.max(0,Math.min(17,Math.floor((z.y-400)/200)));dist=Math.abs(z.x-396)}
 if(z.x>=VX1-26&&z.x<=VX1+30&&Math.abs(z.x-(VX1+4))<dist){side='e';idx=Math.max(0,Math.min(17,Math.floor((z.y-400)/200)));dist=Math.abs(z.x-(VX1+4))}
 return side&&dist<=17?{side:side,idx:idx,dist:dist}:null}
-/* Pilih sasaran terdekat: warga atau bangunan yang masih berdiri. */
-function zNearestTarget(z){let best=null,bd=1e9;
-for(const o of N){if(o.hide||o.gh||o.sh||o.zb||o.hurt>0)continue;const d=Math.hypot(o.x-z.x,o.y-z.y);if(d<bd){bd=d;best={kind:'person',obj:o,x:o.x,y:o.y,d:d}}}
-for(const k in BD){const b=BD[k];if(b.hp<=0)continue;const q=b.box,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2,d=Math.max(0,Math.hypot(cx-z.x,cy-z.y)-Math.max(q[2]-q[0],q[3]-q[1])*.35);if(d<bd){bd=d;best={kind:'building',obj:b,x:cx,y:cy,d:d}}}
+/* Zombi biasa hanya memburu manusia/warga. Titan memakai AI bangunan tersendiri. */
+function zNearestHuman(z){let best=null,bd=1e9;
+for(const o of N){if(o.hide||o.gh||o.sh||o.zb||o.dead||o.hurt>0)continue;const d=Math.hypot(o.x-z.x,o.y-z.y);if(d<bd){bd=d;best={kind:'person',obj:o,x:o.x,y:o.y,d:d}}}
+if(P.warga){const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<bd)best={kind:'person',obj:P,x:P.x,y:P.y,d:d}}
 return best}
+/* Titan memilih bangunan hidup terdekat, lalu mendekati sisi bangunan yang dapat dijangkau. */
+function zTitanTarget(z){let chosen=z.buildingTarget&&z.buildingTarget.hp>0?z.buildingTarget:null,bd=chosen?distBox(z.x,z.y,chosen.box):1e9;
+if(!chosen){for(const k in BD){const b=BD[k];if(b.hp<=0)continue;const d=distBox(z.x,z.y,b.box);if(d<bd){bd=d;chosen=b}}}
+if(!chosen)return null;z.buildingTarget=chosen;
+const q=chosen.box,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;
+const pts=[[cx,q[1]-34],[cx,q[3]+34],[q[0]-34,cy],[q[2]+34,cy]];
+let approach=null,ad=1e9;
+for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);if(d<ad&&clr(z.x,z.y,pt[0],pt[1])){ad=d;approach=pt}}
+if(!approach){for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);if(d<ad){ad=d;approach=pt}}}
+if(!approach)return null;
+return{obj:chosen,x:approach[0],y:approach[1],d:bd}}
+
 function zShoot(o,z,f){o.fl=5;const hit=Math.random()<(f==1?.72:f==2?.62:.7);Z.bul.push({x0:o.x,y0:o.y,z0:f==3?135:14,x1:z.x,y1:z.y,t:7,h:hit});if(hit){z.hp-=1;z.hit=8;if(z.hp<=0&&!z.dead){z.dead=1;z.dt=0;Z.kills++;if(z.tt){Z.msg='🎉 TITAN TUMBANG!';Z.msgT=360}}}if(o.t<=0&&Math.random()<.08){o.s=['Tembak!','Siap!','Jangan tembus!'][Math.floor(Math.random()*3)];o.t=70}}
 function zHurt(o,msg){if(o.hurt>0)return;o.hurt=1;o.hurtT=0;o.g=null;o.m=0;o.s=msg||'Aduh!';o.t=120}
 function zHud(){const el=document.getElementById('zcard');if(!el)return;let t,al=0;
 let hu=0;for(const o of N)if(o.hurt>0)hu++;
 if(Z.msgT>0){t=Z.msg;al=Z.msg.indexOf('✅')<0&&Z.msg.indexOf('🎉')<0}
-else if(Z.active||Z.alive.length){let br=0;for(const k in WALL)for(const v of WALL[k])if(v<=0)br++;const ti=Z.alive.find(z=>z.tt);t=(ti?'👹 TITAN '+Math.round(Math.max(0,ti.hp)/ti.mhp*100)+'% · ':'')+'🧟 '+Z.alive.length+' · Dibunuh '+Z.kills+' · Terluka '+hu+(br?' · Pagar jebol '+br:'');al=1}
+else if(Z.active||Z.alive.length){let br=0;for(const k in WALL)for(const v of WALL[k])if(v<=0)br++;const ti=Z.alive.filter(z=>z.tt);t=(ti.length?'👹 TITAN '+ti.length+' · ':'')+'🧟 '+Z.alive.length+' · Dibunuh '+Z.kills+' · Terluka '+hu+(br?' · Pagar jebol '+br:'');al=1}
 else{let dm=0;for(const k in BD)if(BD[k].hp<BD[k].max)dm++;for(const k in WALL)for(const v of WALL[k])if(v<WL)dm++;if(dm||hu){t='🛠️ Pemulihan: rusak '+dm+' · terluka '+hu}else{const h=zClock();let n=ZW.find(w=>w>h);if(n===undefined)n=24;const m=Math.round((n-h)*60);t='🧟 Zombi berikutnya '+String(n%24).padStart(2,'0')+'.00 · '+Math.floor(m/60)+'j '+(m%60)+'m'}}
 if(el.dataset.t!==t){el.textContent=t;el.dataset.t=t}el.classList.toggle('alert',!!al)}
 function wallFixed(){N.forEach(unstick);unstick(P)}
 function zStep(){Z.tick++;if(Z.tick%60==1){let mc=0;for(const o of N)if(!o.gh&&!o.hide&&!(o.hurt>0)&&fgOf(o)==4)mc++;Z.medN=mc}
 if(Z.tick%120==1){const h=zClock();let sl=-1;for(const w of ZW)if(h>=w)sl=w;if(sl>=0&&h-sl<.1){const id=new Date().toDateString()+'|'+sl;if(Z.lastId!==id){Z.lastId=id;zStartWave(0)}}}
-if(Z.active){Z.timer++;if(Z.spawned<Z.total&&Z.timer%300==0){zSpawnGroup(Math.min(12,Z.total-Z.spawned));if(Z.spawned>=Z.total)Z.titanAt=Z.timer+600}else if(Z.titanAt&&!Z.titan&&Z.timer>=Z.titanAt)zSpawnTitan()}
+if(Z.active){Z.timer++;if(Z.spawned<Z.total&&Z.timer%300==0){zSpawnGroup(Math.min(12,Z.total-Z.spawned));if(Z.spawned>=Z.total)Z.titanAt=Z.timer+600}else if(Z.titanAt&&!Z.titan&&Z.timer>=Z.titanAt)zSpawnTitanGroup(10)}
 let V=null;
 for(const z of Z.list){if(z.dead){z.dt++;continue}
 z.m=0;z.px0=z.x;z.py0=z.y;if(z.hit>0)z.hit--;z.bite--;
-if(Z.tick%180==0){if(z.px!==undefined&&Math.hypot(z.x-z.px,z.y-z.py)<10&&!z.atk){z.stk=(z.stk||0)+1;if(z.stk>=4){const pt=spot();z.x=2200+(pt[0]-2200)*.25;z.y=2300+(pt[1]-2200)*.25;if(bl(z.x,z.y)){z.x=2200;z.y=2330}z.stk=0}}else z.stk=0;z.px=z.x;z.py=z.y;z.atk=0}
+if(Z.tick%180==0){if(z.px!==undefined&&Math.hypot(z.x-z.px,z.y-z.py)<10&&!z.atk){z.stk=(z.stk||0)+1}else z.stk=0;z.px=z.x;z.py=z.y;z.atk=0}
 /* Jangan anggap zombi sudah masuk hanya karena menyentuh sisi dalam pagar.
    Ambang ini berada DI LUAR area tabrakan pagar, sehingga zombi wajib
    menghancurkan segmen terlebih dahulu sebelum AI serang warga/bangunan aktif. */
 const ins=z.x>416&&z.x<VX1-16&&z.y>416&&z.y<3984;z.inside=ins;
 if(ins){
-  const target=zNearestTarget(z);
-  if(target){
-    const tx=target.x,ty=target.y;
-    if(target.kind==='building'){
-      const q=target.obj.box;
-      if(distBox(z.x,z.y,q)<30){target.obj.hp=Math.max(0,target.obj.hp-(z.tt?8:.35));z.atk=1}
-    }else{
-      const reach=z.tt?42:19;
-      if(Math.hypot(target.obj.x-z.x,target.obj.y-z.y)<reach&&z.bite<=0){
-        zHurt(target.obj,z.tt?'Awas! Titan menyerang!':'Aduh! Diserang zombi!');
-        z.bite=z.tt?75:90;z.atk=1;
-      }
-    }
-    /* Titan juga memberi tekanan area, tetapi polisi/tentara tetap dapat menyerangnya. */
-    if(z.tt&&Z.tick%90===0){
-      for(const o of N){if(o.hide||o.gh||o.sh||o.zb)continue;
-        if(Math.hypot(o.x-z.x,o.y-z.y)<72)zHurt(o,'Awas! Serangan area Titan!');
-      }
-    }
-    if(target.kind==='person'&&Math.hypot(tx-z.x,ty-z.y)<(z.tt?42:19))z.m=0;
-    else stepTo(z,tx,ty,z.sp*(z.tt?1:1.15));
-  }else{stepTo(z,2200,2200,z.sp*(z.tt?1:1.15))}
+  if(z.tt){
+    /* Titan tidak mengejar warga: satu demi satu menghancurkan semua bangunan. */
+    const target=zTitanTarget(z);
+    if(target){
+      if(distBox(z.x,z.y,target.obj.box)<38){target.obj.hp=Math.max(0,target.obj.hp-13);z.atk=1;z.m=0}
+      else stepTo(z,target.x,target.y,z.sp);
+    }else{z.m=0}
+  }else{
+    const target=zNearestHuman(z);
+    if(target){
+      const tx=target.x,ty=target.y;
+      if(Math.hypot(target.obj.x-z.x,target.obj.y-z.y)<23&&z.bite<=0){
+        zHurt(target.obj,'Aduh! Diserang zombi!');
+        z.bite=78;z.atk=1;z.m=0;
+      }else stepTo(z,tx,ty,z.sp*1.2);
+    }else{z.m=0}
+  }
 }else{
   const contact=zWallContact(z);
   if(contact&&WALL[contact.side][contact.idx]>0){
@@ -1153,7 +1161,7 @@ if(Z.rep){if(Z.repT>0)Z.repT--;else{let all=1;for(const k in WALL)for(let i=0;i<
 if(P.warga){const f=fgOf(P);
 if(P.kades){P.cd=(P.cd||0)-1;if(P.cd<=0&&Z.alive.length){let b=null,bd=320;for(const z of Z.alive){const d=Math.hypot(z.x-P.x,z.y-P.y);if(d<bd){bd=d;b=z}}if(b){zShoot(P,b,1);P.cd=44}else P.cd=0}
 /* Kades Agung memiliki seluruh kemampuan: menyembuhkan dan memperbaiki desa secara otomatis. */
-if(Z.tick%120===0){for(const o of N){if(o.hurt>0&&!o.hide&&!o.gh){o.hurt=0;o.hurtT=0;o.med=null;o.s='Kades Agung menyembuhkanmu!';o.t=100;Z.heals++}}}
+if(Z.tick%600===0){for(const o of N){if(o.hurt>0&&!o.hide&&!o.gh){o.hurt=0;o.hurtT=0;o.med=null;o.s='Kades Agung menyembuhkanmu!';o.t=100;Z.heals++}}}
 for(const k in BD){const b=BD[k];if(b.hp<b.max){const repairRate=(Z.active||Z.alive.length)?0.12:12;b.hp=Math.min(b.max,b.hp+repairRate)}}
 for(const k in WALL){for(let i=0;i<WALL[k].length;i++){const was=WALL[k][i];if(was<WL){const repairRate=(Z.active||Z.alive.length)?0.12:12;WALL[k][i]=Math.min(WL,was+repairRate);if(was<=0&&WALL[k][i]>0)wallFixed()}}}
 }
@@ -1166,9 +1174,8 @@ if(Z.tick%20==0)zHud()}
 function fleeNear(o,r){let b=null,bd=r;for(const z of Z.alive){const d=Math.hypot(z.x-o.x,z.y-o.y);if(d<bd){bd=d;b=z}}
 if(b){if(fgOf(o)==0&&Z.shn<40&&Math.hypot(BKD.x-o.x,BKD.y-o.y)<900){stepTo(o,BKD.x,BKD.y,2);o.g=null;o.m=1;if(Math.hypot(BKD.x-o.x,BKD.y-o.y)<30){o.sh=1;o.shT=120+Math.random()*600;Z.shn++;o.s='';}return true}
 const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1;mv(o,dx/d*1.7,dy/d*1.7);o.m=1;o.g=null;if(o.t<=0&&Math.random()<.02){o.s='Zombi!!';o.t=90}return true}return false}
-function medicAI(o){let best=null,bd=1e9;for(const z of Z.alive){if(Math.hypot(z.x-o.x,z.y-o.y)<(z.tt?280:140)){o.tp=0;return false}}
-for(const p of N){if(!(p.hurt>0)||p.hide||p.gh||p===o)continue;if(p.med&&p.med!==o&&p.med.hurt<=0&&Math.hypot(p.med.x-p.x,p.med.y-p.y)<500)continue;
-let un=0;for(const z of Z.alive){if(Math.hypot(z.x-p.x,z.y-p.y)<(z.tt?300:160)){un=1;break}}if(un)continue;
+function medicAI(o){let best=null,bd=1e9;
+for(const p of N){if(!(p.hurt>0)||p.hide||p.gh||p===o)continue;if(p.med&&p.med!==o&&p.med.hurt>0)continue;
 const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<bd){bd=d;best=p}}
 if(!best){o.tp=0;return false}
 best.med=o;
@@ -1180,7 +1187,6 @@ function builderAI(o){let best=null,bd=1e9;
 for(const g of SEG){const hp=WALL[g.side][g.idx];if(hp>=WL)continue;const sx=g.side=='w'?436:g.side=='e'?VX1-40:g.cx,sy=g.side=='n'?436:g.side=='s'?3960:g.cy,d=Math.hypot(sx-o.x,sy-o.y)-(hp<=0?500:0);if(d<bd){bd=d;best={w:g,sx:sx,sy:sy}}}
 for(const k in BD){const b=BD[k];if(b.hp>=b.max)continue;const q=b.box;let sx=(q[0]+q[2])/2,sy=q[3]+24;if(bl(sx,sy)){sx=q[2]+24;sy=(q[1]+q[3])/2;if(bl(sx,sy)){sx=q[0]-24;if(bl(sx,sy)){sx=(q[0]+q[2])/2;sy=q[1]-24}}}const d=Math.hypot(sx-o.x,sy-o.y);if(d<bd){bd=d;best={b:b,sx:sx,sy:sy}}}
 if(!best)return false;
-for(const z of Z.alive)if(Math.hypot(z.x-best.sx,z.y-best.sy)<200)return false;
 if(Math.hypot(best.sx-o.x,best.sy-o.y)>20){stepTo(o,best.sx,best.sy,2.1);if(o.t<=0&&Math.random()<.008){o.s='Saya perbaiki!';o.t=80}return true}
 o.m=0;
 if(best.w){const arr=WALL[best.w.side],was=arr[best.w.idx];arr[best.w.idx]=Math.min(WL,was+3);if(was<=0&&arr[best.w.idx]>0)wallFixed();if(arr[best.w.idx]>=WL)Z.fixes++}
@@ -1196,7 +1202,7 @@ if(f==5){if(builderAI(o))return true;return Z.alive.length?fleeNear(o,120):false
 if(!Z.alive.length)return false;o.m=0;
 if(f==0)return fleeNear(o,150);
 let b=null,bd=1e9;
-for(const z of Z.alive){const d=Math.hypot(z.x-o.x,z.y-o.y);if(f==2&&!z.inside&&d>260)continue;if(f==3&&d>430)continue;if(d<bd){bd=d;b=z}}
+for(const z of Z.alive){const d=Math.hypot(z.x-o.x,z.y-o.y);if(d<bd){bd=d;b=z}}
 if(!b){if(f==2){const br=zBreach(o);if(br){if(Math.hypot(br.x-o.x,br.y-o.y)>50)stepTo(o,br.x,br.y,2.2);return true}}
 if(f==3){if(Math.hypot(2290-o.x,3925-o.y)>40){stepTo(o,2290,3925,2.2)}return true}
 return false}
