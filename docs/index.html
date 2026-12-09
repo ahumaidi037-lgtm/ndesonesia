@@ -1068,14 +1068,14 @@ return{x:x0,y:y0,tx:tx,ty:ty}}
 function zAlong(side){return side<2?500+Math.random()*(VX1-1000):side==2?500+Math.random()*2200:500+Math.random()*3000}
 function zSpawnGroup(n){const side=zSide(),al=zAlong(side);
 for(let k=0;k<n;k++){const pl=zPlace(side,al+(Math.random()-.5)*260,90+Math.random()*110);
-Z.list.push({zb:1,x:pl.x,y:pl.y,c:ZCL[Math.floor(Math.random()*6)],hd:'',hp:18,mhp:18,sp:2.55+Math.random()*.45,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:Math.random()<.3})}
+Z.list.push({zb:1,x:pl.x,y:pl.y,c:ZCL[Math.floor(Math.random()*6)],hd:'',hp:18,mhp:18,sp:2.55+Math.random()*.45,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:Math.random()<.3,stuckTicks:0,idleTurn:k%8})}
 Z.spawned+=n}
 function zSpawnTitan(sideArg){const side=sideArg===undefined?zSide():sideArg,al=zAlong(side),pl=zPlace(side,al,170);
-Z.list.push({zb:1,tt:1,sc:3.2,x:pl.x,y:pl.y,c:'#3a2a2a',hd:'',hp:TITAN_HP,mhp:TITAN_HP,sp:3.35,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:1,wallTarget:null,buildingTarget:null});
+Z.list.push({zb:1,tt:1,sc:3.2,x:pl.x,y:pl.y,c:'#3a2a2a',hd:'',hp:TITAN_HP,mhp:TITAN_HP,sp:3.35,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:1,wallTarget:null,buildingTarget:null,stuckTicks:0,idleTurn:side%8});
 Z.titan=1}
 function zSpawnTitanGroup(count=10){for(let i=0;i<count;i++)zSpawnTitan(i%4);Z.msg='👹 10 TITAN MUNCUL! Lindungi desa!';Z.msgT=420}
 function zStartWave(test){Z.shn=Z.shn||0;Z.active=1;Z.total=test?90:160;Z.spawned=0;Z.timer=0;Z.kills=0;Z.rep=0;Z.titan=0;Z.titanAt=0;Z.msg='⚠️ SERANGAN ZOMBI! Tentara ke pagar!';Z.msgT=320;zSpawnGroup(12)}
-function zStop(){Z.list=[];Z.alive=[];Z.bul=[];Z.active=0;Z.rep=0;Z.titan=0;Z.titanAt=0;for(const k in WALL)for(let i=0;i<WALL[k].length;i++)WALL[k][i]=WL;for(const k in BD)BD[k].hp=BD[k].max;N.forEach(o=>{o.hurt=0;o.med=null;if(o.sh){o.sh=0;o.x=BKD.x;o.y=BKD.y+22;unstick(o)}});Z.shn=0;unstick(P);Z.msg='Serangan dihentikan';Z.msgT=120}
+function zStop(){Z.list=[];Z.alive=[];Z.bul=[];Z.active=0;Z.rep=0;Z.titan=0;Z.titanAt=0;for(const k in WALL)for(let i=0;i<WALL[k].length;i++)WALL[k][i]=WL;for(const k in BD)BD[k].hp=BD[k].max;N.forEach(o=>{o.med=null;if(o.sh){o.sh=0;o.x=BKD.x;o.y=BKD.y+22;unstick(o)}});Z.shn=0;unstick(P);Z.msg='Serangan dihentikan';Z.msgT=120}
 function zBreach(o){let best=null,bd=1e9;for(const g of SEG){if(WALL[g.side][g.idx]>0)continue;const ix=g.side=='w'?120:g.side=='e'?-120:0,iy=g.side=='n'?120:g.side=='s'?-120:0,px=g.cx+ix,py=g.cy+iy,d=Math.hypot(px-o.x,py-o.y);if(d<bd){bd=d;best={x:px,y:py}}}return best}
 /* Deteksi pagar berdasarkan jarak ke bidang tembok, bukan hanya saat zombi benar-benar diam. */
 function zWallContact(z){let side=null,idx=0,dist=1e9;
@@ -1085,21 +1085,71 @@ if(z.x>=374&&z.x<=416&&Math.abs(z.x-396)<dist){side='w';idx=Math.max(0,Math.min(
 if(z.x>=VX1-26&&z.x<=VX1+30&&Math.abs(z.x-(VX1+4))<dist){side='e';idx=Math.max(0,Math.min(17,Math.floor((z.y-400)/200)));dist=Math.abs(z.x-(VX1+4))}
 return side&&dist<=17?{side:side,idx:idx,dist:dist}:null}
 /* Zombi biasa hanya memburu manusia/warga. Titan memakai AI bangunan tersendiri. */
-function zNearestHuman(z){let best=null,bd=1e9;
-for(const o of N){if(o.hide||o.gh||o.sh||o.zb||o.dead||o.hurt>0)continue;const d=Math.hypot(o.x-z.x,o.y-z.y);if(d<bd){bd=d;best={kind:'person',obj:o,x:o.x,y:o.y,d:d}}}
-if(P.warga){const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<bd)best={kind:'person',obj:P,x:P.x,y:P.y,d:d}}
-return best}
-/* Titan memilih bangunan hidup terdekat, lalu mendekati sisi bangunan yang dapat dijangkau. */
-function zTitanTarget(z){let chosen=z.buildingTarget&&z.buildingTarget.hp>0?z.buildingTarget:null,bd=chosen?distBox(z.x,z.y,chosen.box):1e9;
-if(!chosen){for(const k in BD){const b=BD[k];if(b.hp<=0)continue;const d=distBox(z.x,z.y,b.box);if(d<bd){bd=d;chosen=b}}}
-if(!chosen)return null;z.buildingTarget=chosen;
-const q=chosen.box,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;
-const pts=[[cx,q[1]-34],[cx,q[3]+34],[q[0]-34,cy],[q[2]+34,cy]];
-let approach=null,ad=1e9;
-for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);if(d<ad&&clr(z.x,z.y,pt[0],pt[1])){ad=d;approach=pt}}
-if(!approach){for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);if(d<ad){ad=d;approach=pt}}}
-if(!approach)return null;
-return{obj:chosen,x:approach[0],y:approach[1],d:bd}}
+function zNearestHuman(z){
+  let best=null,bd=1e9;
+  const valid=o=>o&&!o.hide&&!o.gh&&!o.sh&&!o.zb&&!o.dead&&!(o.hurt>0);
+  /* Pertahankan target sampai target itu terluka/bersembunyi; mencegah zombie
+     bolak-balik memilih warga berbeda setiap frame. */
+  if(valid(z.personTarget)){const o=z.personTarget;const d=Math.hypot(o.x-z.x,o.y-z.y);return{kind:'person',obj:o,x:o.x,y:o.y,d:d}}
+  z.personTarget=null;
+  for(const o of N){if(!valid(o))continue;const d=Math.hypot(o.x-z.x,o.y-z.y);if(d<bd){bd=d;best=o}}
+  if(P.warga&&valid(P)){const d=Math.hypot(P.x-z.x,P.y-z.y);if(d<bd){bd=d;best=P}}
+  if(best)z.personTarget=best;
+  return best?{kind:'person',obj:best,x:best.x,y:best.y,d:bd}:null
+}
+/* Titik serang dipilih di sekeliling bangunan. Setelah HP bangunan menjadi 0,
+   target otomatis berganti ke bangunan lain yang masih berdiri. */
+function zTitanTarget(z){
+  let chosen=z.buildingTarget&&z.buildingTarget.hp>0?z.buildingTarget:null,bd=chosen?distBox(z.x,z.y,chosen.box):1e9;
+  if(!chosen){for(const k in BD){const b=BD[k];if(b.hp<=0)continue;const d=distBox(z.x,z.y,b.box);if(d<bd){bd=d;chosen=b}}}
+  if(!chosen)return null;
+  if(z.buildingTarget!==chosen){z.buildingTarget=chosen;z.path=null;z.pathKey=''}
+  const q=chosen.box,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;
+  const pts=[];
+  for(const r of [38,70,105,145])pts.push([cx,q[1]-r],[cx,q[3]+r],[q[0]-r,cy],[q[2]+r,cy]);
+  let approach=null,ad=1e9;
+  for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);if(d<ad&&clr(z.x,z.y,pt[0],pt[1])){ad=d;approach=pt}}
+  if(!approach){for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);if(d<ad){ad=d;approach=pt}}}
+  return approach?{obj:chosen,x:approach[0],y:approach[1],d:bd}:null
+}
+/* Pencarian jalur grid dipakai saat garis lurus terhalang. Jalur disimpan dan
+   dihitung ulang bila target berubah atau unit benar-benar tersangkut. */
+const ZGRID=90,ZGW=Math.ceil(5600/ZGRID),ZGH=Math.ceil(4400/ZGRID);
+function zFindPath(o,tx,ty){
+  const node=(ix,iy)=>iy*ZGW+ix,xy=id=>[80+(id%ZGW)*ZGRID,80+Math.floor(id/ZGW)*ZGRID];
+  let si=Math.max(0,Math.min(ZGW-1,Math.round((o.x-80)/ZGRID))),sj=Math.max(0,Math.min(ZGH-1,Math.round((o.y-80)/ZGRID))),start=-1;
+  for(let rad=0;rad<=4&&start<0;rad++)for(let dy=-rad;dy<=rad&&start<0;dy++)for(let dx=-rad;dx<=rad;dx++){
+    if(Math.max(Math.abs(dx),Math.abs(dy))!==rad)continue;const ix=si+dx,iy=sj+dy;if(ix<0||iy<0||ix>=ZGW||iy>=ZGH)continue;
+    const id=node(ix,iy),pt=xy(id);if(!bl(pt[0],pt[1])&&clr(o.x,o.y,pt[0],pt[1])){start=id;break}
+  }
+  if(start<0)return null;
+  const parent=new Int32Array(ZGW*ZGH);parent.fill(-2);parent[start]=-1;
+  const queue=new Int32Array(ZGW*ZGH);let head=0,tail=0;queue[tail++]=start;let goal=-1;
+  const dirs=[[-1,0],[1,0],[0,-1],[0,1],[-1,-1],[1,-1],[-1,1],[1,1]];
+  while(head<tail&&head<ZGW*ZGH){const id=queue[head++],pt=xy(id);
+    if(Math.hypot(pt[0]-tx,pt[1]-ty)<58){goal=id;break}
+    const ix=id%ZGW,iy=Math.floor(id/ZGW);
+    for(const [dx,dy] of dirs){const nx=ix+dx,ny=iy+dy;if(nx<0||ny<0||nx>=ZGW||ny>=ZGH)continue;const ni=node(nx,ny);if(parent[ni]!==-2)continue;const np=xy(ni);if(bl(np[0],np[1]))continue;if(dx&&dy){const a=xy(node(ix+dx,iy)),b=xy(node(ix,iy+dy));if(bl(a[0],a[1])||bl(b[0],b[1]))continue}parent[ni]=id;queue[tail++]=ni}
+  }
+  if(goal<0)return null;
+  const rev=[];for(let id=goal;id!==start&&id>=0;id=parent[id]){const pt=xy(id);rev.push({x:pt[0],y:pt[1]})}
+  return rev.reverse()
+}
+function zMoveToward(o,tx,ty,sp){
+  const key=Math.round(tx/50)+':'+Math.round(ty/50);
+  if(o.pathKey!==key&&(!o.pathGoalX||Math.hypot(tx-o.pathGoalX,ty-o.pathGoalY)>120)){o.path=null;o.pathI=0;o.pathKey=key;o.pathGoalX=tx;o.pathGoalY=ty;o.stuckTicks=0}
+  if(clr(o.x,o.y,tx,ty)){
+    const moved=stepTo(o,tx,ty,sp);if(moved){o.path=null;o.pathI=0;o.stuckTicks=0;return 1}
+  }
+  if(!o.path||o.pathI>=o.path.length||o.stuckTicks>35){o.path=zFindPath(o,tx,ty);o.pathI=0;o.stuckTicks=0}
+  if(o.path&&o.path.length){let wp=o.path[o.pathI];if(Math.hypot(wp.x-o.x,wp.y-o.y)<24){o.pathI++;wp=o.path[o.pathI]}
+    if(wp){const moved=stepTo(o,wp.x,wp.y,sp);if(moved){o.stuckTicks=0;return 1}}
+  }
+  /* Cadangan: coba arah melingkar agar tidak semua unit menumpuk di satu jalur. */
+  const base=Math.atan2(ty-o.y,tx-o.x),phase=(o.idleTurn||0)*Math.PI/4;
+  for(let k=0;k<8;k++){const a=base+phase+k*Math.PI/4,ox=o.x,oy=o.y;mv(o,Math.cos(a)*sp,Math.sin(a)*sp);if(Math.hypot(o.x-ox,o.y-oy)>sp*.35){o.idleTurn=(o.idleTurn||0)+1;o.stuckTicks=0;return 1}}
+  o.stuckTicks=(o.stuckTicks||0)+1;return 0
+}
 
 function zShoot(o,z,f){o.fl=5;const hit=Math.random()<(f==1?.72:f==2?.62:.7);Z.bul.push({x0:o.x,y0:o.y,z0:f==3?135:14,x1:z.x,y1:z.y,t:7,h:hit});if(hit){z.hp-=1;z.hit=8;if(z.hp<=0&&!z.dead){z.dead=1;z.dt=0;Z.kills++;if(z.tt){Z.msg='🎉 TITAN TUMBANG!';Z.msgT=360}}}if(o.t<=0&&Math.random()<.08){o.s=['Tembak!','Siap!','Jangan tembus!'][Math.floor(Math.random()*3)];o.t=70}}
 function zHurt(o,msg){if(o.hurt>0)return;o.hurt=1;o.hurtT=0;o.g=null;o.m=0;o.s=msg||'Aduh!';o.t=120}
@@ -1126,17 +1176,23 @@ if(ins){
     /* Titan tidak mengejar warga: satu demi satu menghancurkan semua bangunan. */
     const target=zTitanTarget(z);
     if(target){
-      if(distBox(z.x,z.y,target.obj.box)<38){target.obj.hp=Math.max(0,target.obj.hp-13);z.atk=1;z.m=0}
-      else stepTo(z,target.x,target.y,z.sp);
-    }else{z.m=0}
+      if(distBox(z.x,z.y,target.obj.box)<48){target.obj.hp=Math.max(0,target.obj.hp-13);z.atk=1;z.m=0;z.path=null;z.pathI=0}
+      else zMoveToward(z,target.x,target.y,z.sp);
+    }else{
+      /* Jika semua rumah habis, Titan tetap bertarung dan menyerang warga
+         yang masih sehat sampai pasukan desa mengalahkannya. */
+      const human=zNearestHuman(z);
+      if(human){if(human.d<34&&z.bite<=0){zHurt(human.obj,'Aduh! Diserang Titan!');z.bite=100;z.atk=1;z.m=0}
+        else zMoveToward(z,human.x,human.y,z.sp)}else z.m=0;
+    }
   }else{
     const target=zNearestHuman(z);
     if(target){
       const tx=target.x,ty=target.y;
-      if(Math.hypot(target.obj.x-z.x,target.obj.y-z.y)<23&&z.bite<=0){
+      if(Math.hypot(target.obj.x-z.x,target.obj.y-z.y)<28&&z.bite<=0){
         zHurt(target.obj,'Aduh! Diserang zombi!');
-        z.bite=78;z.atk=1;z.m=0;
-      }else stepTo(z,tx,ty,z.sp*1.2);
+        z.personTarget=null;z.path=null;z.bite=78;z.atk=1;z.m=0;
+      }else zMoveToward(z,tx,ty,z.sp*1.2);
     }else{z.m=0}
   }
 }else{
@@ -1147,6 +1203,8 @@ if(ins){
     WALL[contact.side][contact.idx]=Math.max(0,WALL[contact.side][contact.idx]-(z.tt?18:2.2));
     if(WALL[contact.side][contact.idx]<=0){WALL[contact.side][contact.idx]=-60;Z.msg='💥 Pagar jebol! Zombi dan Titan masuk desa!';Z.msgT=260}
   }else{
+    /* Di luar pagar, unit tetap mendekati pagar secara langsung agar
+       menyerang segmen pagar, bukan mencari jalan memutari seluruh desa. */
     const dx=z.tx-z.x,dy=z.ty-z.y,d=Math.hypot(dx,dy)||1;
     mv(z,dx/d*z.sp,dy/d*z.sp);
     z.m=Math.hypot(z.x-(z.px0??z.x),z.y-(z.py0??z.y))>.05?1:0;
@@ -1160,8 +1218,7 @@ if(Z.active&&Z.spawned>=Z.total&&Z.titan&&!Z.alive.length){Z.active=0;Z.repT=240
 if(Z.rep){if(Z.repT>0)Z.repT--;else{let all=1;for(const k in WALL)for(let i=0;i<WALL[k].length;i++){const was=WALL[k][i];if(was<WL){const nv=Math.min(WL,was+.15);WALL[k][i]=nv;if(was<=0&&nv>0)wallFixed();all=0}}for(const k in BD){const b=BD[k];if(b.hp<b.max){b.hp=Math.min(b.max,b.hp+.15);all=0}}if(all)Z.rep=0}}
 if(P.warga){const f=fgOf(P);
 if(P.kades){P.cd=(P.cd||0)-1;if(P.cd<=0&&Z.alive.length){let b=null,bd=320;for(const z of Z.alive){const d=Math.hypot(z.x-P.x,z.y-P.y);if(d<bd){bd=d;b=z}}if(b){zShoot(P,b,1);P.cd=44}else P.cd=0}
-/* Kades Agung memiliki seluruh kemampuan: menyembuhkan dan memperbaiki desa secara otomatis. */
-if(Z.tick%600===0){for(const o of N){if(o.hurt>0&&!o.hide&&!o.gh){o.hurt=0;o.hurtT=0;o.med=null;o.s='Kades Agung menyembuhkanmu!';o.t=100;Z.heals++}}}
+/* Kades Agung tetap dapat membantu memperbaiki desa; penyembuhan warga dilakukan dokter. */
 for(const k in BD){const b=BD[k];if(b.hp<b.max){const repairRate=(Z.active||Z.alive.length)?0.12:12;b.hp=Math.min(b.max,b.hp+repairRate)}}
 for(const k in WALL){for(let i=0;i<WALL[k].length;i++){const was=WALL[k][i];if(was<WL){const repairRate=(Z.active||Z.alive.length)?0.12:12;WALL[k][i]=Math.min(WL,was+repairRate);if(was<=0&&WALL[k][i]>0)wallFixed()}}}
 }
@@ -1175,11 +1232,11 @@ function fleeNear(o,r){let b=null,bd=r;for(const z of Z.alive){const d=Math.hypo
 if(b){if(fgOf(o)==0&&Z.shn<40&&Math.hypot(BKD.x-o.x,BKD.y-o.y)<900){stepTo(o,BKD.x,BKD.y,2);o.g=null;o.m=1;if(Math.hypot(BKD.x-o.x,BKD.y-o.y)<30){o.sh=1;o.shT=120+Math.random()*600;Z.shn++;o.s='';}return true}
 const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1;mv(o,dx/d*1.7,dy/d*1.7);o.m=1;o.g=null;if(o.t<=0&&Math.random()<.02){o.s='Zombi!!';o.t=90}return true}return false}
 function medicAI(o){let best=null,bd=1e9;
-for(const p of N){if(!(p.hurt>0)||p.hide||p.gh||p===o)continue;if(p.med&&p.med!==o&&p.med.hurt>0)continue;
+for(const p of N.concat(P.warga?[P]:[])){if(!(p.hurt>0)||p.hide||p.gh||p===o)continue;if(p.med&&p.med!==o&&p.med.hurt>0)continue;
 const d=Math.hypot(p.x-o.x,p.y-o.y);if(d<bd){bd=d;best=p}}
 if(!best){o.tp=0;return false}
 best.med=o;
-if(bd>18){stepTo(o,best.x+10,best.y+6,2.3);o.tp=0;if(o.t<=0&&Math.random()<.01){o.s='Saya datang!';o.t=80}return true}
+if(bd>18){const moved=zMoveToward(o,best.x+10,best.y+6,2.3);if(!moved){o.med=null;o.tp=(o.tp||0)+1;if(o.tp>120){best.med=null;o.tp=0}}else o.tp=0;if(o.t<=0&&Math.random()<.01){o.s='Saya datang!';o.t=80}return true}
 o.m=0;o.tp=(o.tp||0)+1;
 if(o.tp>=90){best.hurt=0;best.hurtT=0;best.med=null;best.s='Matur nuwun!';best.t=140;o.tp=0;Z.heals++}
 return true}
@@ -1195,7 +1252,7 @@ return true}
 function kiteFrom(o,b,sp){const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,q=o.x,r=o.y;mv(o,ux*sp,uy*sp);if(Math.hypot(o.x-q,o.y-r)<sp*.4){mv(o,-uy*sp,ux*sp);if(Math.hypot(o.x-q,o.y-r)<sp*.4)mv(o,uy*sp,-ux*sp)}o.m=1;o.g=null}
 function zHandle(o){if(o.hide)return false;
 if(o.sh){if(!Z.alive.length&&--o.shT<=0){o.sh=0;Z.shn=Math.max(0,Z.shn-1);o.x=BKD.x+(Math.random()-.5)*40;o.y=BKD.y+22;unstick(o)}return true}
-if(o.hurt>0){o.m=0;o.g=null;o.hurtT=(o.hurtT||0)+1;const lm=Z.medN>0?18000:3600;if(o.hurtT>lm){o.hurt=0;o.hurtT=0}return true}
+if(o.hurt>0){o.m=0;o.g=null;o.hurtT=(o.hurtT||0)+1;return true}
 const f=fgOf(o);
 if(f==4){if(medicAI(o))return true;return Z.alive.length?fleeNear(o,230):false}
 if(f==5){if(builderAI(o))return true;return Z.alive.length?fleeNear(o,120):false}
