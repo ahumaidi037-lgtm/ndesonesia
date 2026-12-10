@@ -228,7 +228,7 @@ panel.addEventListener('input',e=>{if(e.target.id=='q')document.getElementById('
 panel.addEventListener('click',e=>{const el=e.target.closest('[data-act],[data-h],[data-f]');if(!el)return;
 if(el.dataset.h!==undefined){const h=HS[+el.dataset.h],cs=[[h.x+60,h.y+26],[h.x-26,h.y-20],[h.x+150,h.y-20],[h.x+60,h.y-96]],s=cs.find(p=>!bl(p[0],p[1]))||cs[0];goTo(s[0],s[1]);return}
 if(el.dataset.f!==undefined){const f=FAC[+el.dataset.f];safeGo(f[2],f[3]);return}
-const a=el.dataset.act;if(a=='close')openTab('peta');else if(a=='ganti'){openTab('peta');gshow()}else if(a=='zspawn'){zStartWave(1);openTab('peta')}else if(a=='ztitan'){if(!Z.active)zStartWave(1);if(!Z.titan)zSpawnTitanGroup(10);openTab('peta')}else if(a=='zstop'){zStop();openTab('akun')}
+const a=el.dataset.act;if(a=='close')openTab('peta');else if(a=='ganti'){openTab('peta');gshow()}else if(a=='zspawn'){zStartWave(1);openTab('peta')}else if(a=='ztitan'){if(!Z.active)zStartWave(1);if(!Z.titan)zSpawnTitanGroup(3);openTab('peta')}else if(a=='zstop'){zStop();openTab('akun')}
 else if(a=='save'){setNm(document.getElementById('nm').value.trim());openTab('akun')}
 else if(a=='t:auto'){JOV=null;openTab('akun')}else if(a=='t:day'){JOV=12;openTab('akun')}else if(a=='t:night'){JOV=21;openTab('akun')}});
 /* ===== WAKTU ===== */
@@ -1073,7 +1073,7 @@ Z.spawned+=n}
 function zSpawnTitan(sideArg){const side=sideArg===undefined?zSide():sideArg,al=zAlong(side),pl=zPlace(side,al,170);
 Z.list.push({zb:1,tt:1,sc:3.2,x:pl.x,y:pl.y,c:'#3a2a2a',hd:'',hp:TITAN_HP,mhp:TITAN_HP,sp:3.35,tx:pl.tx,ty:pl.ty,m:0,hit:0,dead:0,dt:0,bite:0,inside:0,ok:1,n:'',t:0,s:'',wreck:1,wallTarget:null,buildingTarget:null,stuckTicks:0,idleTurn:side%8});
 Z.titan=1}
-function zSpawnTitanGroup(count=10){for(let i=0;i<count;i++)zSpawnTitan(i%4);Z.msg='👹 10 TITAN MUNCUL! Lindungi desa!';Z.msgT=420}
+function zSpawnTitanGroup(count=3){for(let i=0;i<count;i++)zSpawnTitan(i%4);Z.msg='👹 3 TITAN MUNCUL! Lindungi desa!';Z.msgT=420}
 function zStartWave(test){Z.shn=Z.shn||0;Z.active=1;Z.total=test?90:160;Z.spawned=0;Z.timer=0;Z.kills=0;Z.rep=0;Z.titan=0;Z.titanAt=0;Z.msg='⚠️ SERANGAN ZOMBI! Tentara ke pagar!';Z.msgT=320;zSpawnGroup(12)}
 function zStop(){Z.list=[];Z.alive=[];Z.bul=[];Z.active=0;Z.rep=0;Z.titan=0;Z.titanAt=0;for(const k in WALL)for(let i=0;i<WALL[k].length;i++)WALL[k][i]=WL;for(const k in BD)BD[k].hp=BD[k].max;N.forEach(o=>{o.med=null;if(o.sh){o.sh=0;o.x=BKD.x;o.y=BKD.y+22;unstick(o)}});Z.shn=0;unstick(P);Z.msg='Serangan dihentikan';Z.msgT=120}
 function zBreach(o){let best=null,bd=1e9;for(const g of SEG){if(WALL[g.side][g.idx]>0)continue;const ix=g.side=='w'?120:g.side=='e'?-120:0,iy=g.side=='n'?120:g.side=='s'?-120:0,px=g.cx+ix,py=g.cy+iy,d=Math.hypot(px-o.x,py-o.y);if(d<bd){bd=d;best={x:px,y:py}}}return best}
@@ -1162,7 +1162,7 @@ if(el.dataset.t!==t){el.textContent=t;el.dataset.t=t}el.classList.toggle('alert'
 function wallFixed(){N.forEach(unstick);unstick(P)}
 function zStep(){Z.tick++;if(Z.tick%60==1){let mc=0;for(const o of N)if(!o.gh&&!o.hide&&!(o.hurt>0)&&fgOf(o)==4)mc++;Z.medN=mc}
 if(Z.tick%120==1){const h=zClock();let sl=-1;for(const w of ZW)if(h>=w)sl=w;if(sl>=0&&h-sl<.1){const id=new Date().toDateString()+'|'+sl;if(Z.lastId!==id){Z.lastId=id;zStartWave(0)}}}
-if(Z.active){Z.timer++;if(Z.spawned<Z.total&&Z.timer%300==0){zSpawnGroup(Math.min(12,Z.total-Z.spawned));if(Z.spawned>=Z.total)Z.titanAt=Z.timer+600}else if(Z.titanAt&&!Z.titan&&Z.timer>=Z.titanAt)zSpawnTitanGroup(10)}
+if(Z.active){Z.timer++;if(Z.spawned<Z.total&&Z.timer%300==0){zSpawnGroup(Math.min(12,Z.total-Z.spawned));if(Z.spawned>=Z.total)Z.titanAt=Z.timer+600}else if(Z.titanAt&&!Z.titan&&Z.timer>=Z.titanAt)zSpawnTitanGroup(3)}
 let V=null;
 for(const z of Z.list){if(z.dead){z.dt++;continue}
 z.m=0;z.px0=z.x;z.py0=z.y;if(z.hit>0)z.hit--;z.bite--;
