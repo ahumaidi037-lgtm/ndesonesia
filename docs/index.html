@@ -87,7 +87,7 @@ const R=[];
 [1900,2530,220,94],[2470,1670,360,150],[1725,2275,60,60],[1835,2170,70,60],
 [470,990,160,100],[474,1134,12,12],[514,1134,12,12],[594,1134,12,12],[634,1134,12,12],[662,1170,4,34],[662,1215,4,34],[528,1222,10,10],[588,1222,10,10],
 [1650,3790,240,136],[1900,3830,70,60],[1560,3740,420,5],[1560,3740,5,150],[1560,3950,5,46],[1975,3740,5,256],[2040,3560,100,60],[2570,3810,170,80],
-[2254,2846,150,98],[3104,2174,262,108],[2500,4234,280,32],[2104,3982,40,34],[2256,3982,40,34],[4560,500,340,40],[4560,540,40,114],[4860,540,40,114],[4560,654,140,36],[4760,654,140,36],[4596,996,188,108],[4516,1256,268,108],[4742,2162,76,76],[3400,2172,180,92],[3580,2214,30,30],[2298,3931,44,44],[1184,1244,142,82],[2256,3288,144,86],[2026,3076,108,78],[2258,3016,118,64],[2258,3136,118,64],[2030,2860,96,50],[3686,1652,160,114],[1946,1866,208,106],[3690,1826,300,336],[4560,3468,280,12],[4570,3582,260,26],[4900,3500,150,90],[1690,1360,70,40],[2600,900,280,100],[3290,1110,70,60],[2110,2670,110,34]].forEach(r=>R.push(r));
+[2254,2846,150,98],[3104,2174,262,108],[2500,4234,280,32],[2104,3982,40,34],[2256,3982,40,34],[4560,500,340,40],[4560,540,40,114],[4860,540,40,114],[4560,654,140,36],[4760,654,140,36],[4596,996,188,108],[4516,1256,268,108],[4742,2162,76,76],[3400,2172,180,92],[3580,2214,30,30],[2298,3931,44,44],[1184,1244,142,82],[2256,3288,144,86],[2026,3076,108,78],[2258,3016,118,64],[2258,3136,118,64],[2030,2860,96,50],[3686,1652,160,114],[1946,1866,208,106],[3690,1826,300,336],[4560,3468,280,12],[4570,3582,260,26],[4900,3500,150,90],[4660,1700,70,40],[2600,900,280,100],[3290,1110,70,60],[2110,2670,110,34]].forEach(r=>R.push(r));
 /* ===== TEMBOK BERSEGMEN: tiap 200 satuan punya HP, bisa jebol oleh zombi ===== */
 const WL=450,VX1=5600,NSG={n:26,s:26,w:18,e:18},WALL={n:[],s:[],w:[],e:[]},SEG=[];
 for(const k in WALL)for(let i=0;i<NSG[k];i++)WALL[k].push(WL);
@@ -209,7 +209,7 @@ document.getElementById('center').onclick=()=>{free=0};
 var NM=0;try{NM=(+localStorage.getItem('ndn_nm'))||0}catch(e){}
 (()=>{const nb=document.getElementById('nmBtn'),ic=['🏷️','👁️','🚫'],tx=['Nama: otomatis (hilang saat serangan zombi)','Nama: selalu tampil','Nama: selalu disembunyikan'];nb.textContent=ic[NM];nb.onclick=()=>{NM=(NM+1)%3;try{localStorage.setItem('ndn_nm',NM)}catch(e){}nb.textContent=ic[NM];Z.msg='🏷️ '+tx[NM];Z.msgT=220}})();
 document.getElementById('sapa').onclick=()=>{P.s=['Sugeng rawuh!','Matur nuwun','Ayo latihan!'][Math.floor(Math.random()*3)];P.t=220;const nn=N.filter(o=>!o.gh&&!o.hide),q=nn[Math.floor(Math.random()*nn.length)];setTimeout(()=>{q.s=hi[Math.floor(Math.random()*hi.length)];q.t=200},900)};
-const FAC=[['Balai Desa','Pelayanan',2200,1850],['Gedung DPR','Pemerintahan',2650,1870],['Istana Merdeka','Pemerintahan',2050,1990],['Alun-alun & Rumah Pohon Ringin','Alun-alun',2200,2340],['Patung Monas','Landmark',2400,1990],['Sekolahan','Pendidikan',1730,2135],['Masjid','Ibadah',2650,2135],['Gereja','Ibadah',2625,2370],['Taman Bunga','Rekreasi',1755,2475],['Kopdes','Koperasi',1700,2640],['City Mall','Komersial',1780,1870],['Apartemen','Hunian',2010,2665],['Indomaret','Komersial',2375,2640],['Warung Kopi (Kafe Outdoor)','Komersial',2545,2715],['Minimarket','Komersial',2715,2640],['Dapur MBG','Pelayanan Gizi',2328,2965],['Warung Sate','Kuliner',2317,3100],['Warung Nasi Goreng','Kuliner',2317,3220],['Kios Isi Ulang Air Galon','Usaha',2080,2940],['Restoran Mewah','Kuliner',2328,3400],['Kantor Pemadam Kebakaran','Keamanan',2090,3235],['Hotel Mewah Bintang 5','Perhotelan',3235,2325],['Kantor Pasukan Khusus','Militer',1255,1352],['Stadion Sepak Bola','Olahraga',4730,715],['Bunker','Pertahanan',4690,1122],['Samsat','Pelayanan',4650,1395],['Tugu Jogja','Landmark',4780,2300],['Kantor NASA (Astronot)','Antariksa',3500,2320],['Menara Penjaga Gerbang','Keamanan',2270,3950],['Pos Ronda','Keamanan',2065,3950],['Kantor Polisi','Keamanan',2780,3955],['Warung Madura 24 Jam','Komersial',2090,3640],['Rumah Mewah','Hunian',1525,3925],['Barak Militer','Militer',1285,1230],['Dojo (Tempat Latihan)','Pelatihan',560,1275],['Kos-kosan','Hunian',2400,3945],['Pasar Sayur','Komersial',3165,1840],['Rumah Adat Bugis','Budaya',3565,1810],['Gedung CEO','Perkantoran',3765,1790],['Pasar Malam','Hiburan',3280,2020],['Kolam Renang','Rekreasi',3590,2305],['Kolam Pemancingan','Rekreasi',3300,2345],['Rumah Sakit','Kesehatan',3130,3050],['Bank','Keuangan',3430,3030],['Taman Bermain','Rekreasi',3235,3385],['Persawahan','Pertanian',3200,1380],['Kebun Sawit','Perkebunan',3660,2000],['Bandar Udara','Transportasi',2100,880],['Gunung & Pemandian Air Panas','Wisata',800,700],['Pantai','Wisata',880,3300],['Hutan Kuburan','Wisata',900,1400],['Stasiun Kereta','Transportasi',2640,4215],['Jalan Raya (luar gapura)','Transportasi',2200,4085],['Tank','Militer',4900,3500],['Sekolah SMA','Pendidikan',2600,900],['Kandang Ayam Fauzi','Peternakan',3280,1100],['Lapangan Latihan Tembak','Militer',4560,3480],['Landasan Helikopter','Transportasi',1650,1320],['Pangkalan Ojek','Transportasi',2110,2670]];
+const FAC=[['Balai Desa','Pelayanan',2200,1850],['Gedung DPR','Pemerintahan',2650,1870],['Istana Merdeka','Pemerintahan',2050,1990],['Alun-alun & Rumah Pohon Ringin','Alun-alun',2200,2340],['Patung Monas','Landmark',2400,1990],['Sekolahan','Pendidikan',1730,2135],['Masjid','Ibadah',2650,2135],['Gereja','Ibadah',2625,2370],['Taman Bunga','Rekreasi',1755,2475],['Kopdes','Koperasi',1700,2640],['City Mall','Komersial',1780,1870],['Apartemen','Hunian',2010,2665],['Indomaret','Komersial',2375,2640],['Warung Kopi (Kafe Outdoor)','Komersial',2545,2715],['Minimarket','Komersial',2715,2640],['Dapur MBG','Pelayanan Gizi',2328,2965],['Warung Sate','Kuliner',2317,3100],['Warung Nasi Goreng','Kuliner',2317,3220],['Kios Isi Ulang Air Galon','Usaha',2080,2940],['Restoran Mewah','Kuliner',2328,3400],['Kantor Pemadam Kebakaran','Keamanan',2090,3235],['Hotel Mewah Bintang 5','Perhotelan',3235,2325],['Kantor Pasukan Khusus','Militer',1255,1352],['Stadion Sepak Bola','Olahraga',4730,715],['Bunker','Pertahanan',4690,1122],['Samsat','Pelayanan',4650,1395],['Tugu Jogja','Landmark',4780,2300],['Kantor NASA (Astronot)','Antariksa',3500,2320],['Menara Penjaga Gerbang','Keamanan',2270,3950],['Pos Ronda','Keamanan',2065,3950],['Kantor Polisi','Keamanan',2780,3955],['Warung Madura 24 Jam','Komersial',2090,3640],['Rumah Mewah','Hunian',1525,3925],['Barak Militer','Militer',1285,1230],['Dojo (Tempat Latihan)','Pelatihan',560,1275],['Kos-kosan','Hunian',2400,3945],['Pasar Sayur','Komersial',3165,1840],['Rumah Adat Bugis','Budaya',3565,1810],['Gedung CEO','Perkantoran',3765,1790],['Pasar Malam','Hiburan',3280,2020],['Kolam Renang','Rekreasi',3590,2305],['Kolam Pemancingan','Rekreasi',3300,2345],['Rumah Sakit','Kesehatan',3130,3050],['Bank','Keuangan',3430,3030],['Taman Bermain','Rekreasi',3235,3385],['Persawahan','Pertanian',3200,1380],['Kebun Sawit','Perkebunan',3660,2000],['Bandar Udara','Transportasi',2100,880],['Gunung & Pemandian Air Panas','Wisata',800,700],['Pantai','Wisata',880,3300],['Hutan Kuburan','Wisata',900,1400],['Stasiun Kereta','Transportasi',2640,4215],['Jalan Raya (luar gapura)','Transportasi',2200,4085],['Tank','Militer',4900,3500],['Sekolah SMA','Pendidikan',2600,900],['Kandang Ayam Fauzi','Peternakan',3280,1100],['Lapangan Latihan Tembak','Militer',4560,3480],['Landasan Helikopter','Transportasi',4620,1660],['Pangkalan Ojek','Transportasi',2110,2670]];
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const panel=document.getElementById('panel'),navB=[...document.querySelectorAll('#nav button')];
 function goTo(a,b){P.x=a;P.y=b;tg=null;T3x=a;T3y=b;free=0;openTab('peta')}
@@ -848,7 +848,7 @@ const S_STOP=(()=>{let best=0,bd=1e9;for(let q=0;q<RT;q+=1){const p=loopPos(q,28
 const TR={s:6000,dw:0,st:0};const CARS=[];const CC=['#e8553a','#3a86e8','#f0c030','#4aa860','#a05ae0','#e8e8e8','#2a2f3a','#ff8a2a'];
 for(let i=0;i<12;i++){CARS.push({s:i*1290+200,v:2.4,l:0,c:CC[i%8],t:i%4});CARS.push({s:i*1290+700,v:2.1,l:1,c:CC[(i+3)%8],t:(i+1)%4})}
 function hd(a){const cs=Math.cos(a),sn=Math.sin(a);return Math.abs(cs)>=Math.abs(sn)?['x',cs>0?1:-1]:['y',sn>0?1:-1]}
-const ZLB=[['Balai Desa',2200,1806],['Gedung DPR',2650,1850],['Istana Merdeka',2050,1990],['Sekolahan',1730,2106],['Masjid',2650,2112],['Gereja',2640,2336],['Kopdes',1700,2606],['City Mall',1780,1862],['Apartemen',2010,2650],['Indomaret',2375,2604],['Warung Kopi (Kafe Outdoor)',2545,2700],['Minimarket',2715,2604],['Dapur MBG',2328,2956],['Warung Sate',2317,3098],['Warung Nasi Goreng',2317,3218],['Kios Isi Ulang Air Galon',2080,2935],['Restoran Mewah',2328,3395],['Kantor Pemadam Kebakaran',2090,3228],['Hotel Mewah Bintang 5',3235,2318],['Kantor Pasukan Khusus',1255,1345],['Stadion Sepak Bola',4730,712],['Bunker',4690,1118],['Samsat',4650,1392],['Tugu Jogja',4780,2290],['Kantor NASA (Astronot)',3500,2318],['Menara Penjaga Gerbang',2322,3925],['Pos Ronda',2065,3930],['Kantor Polisi',2655,3906],['Warung Madura 24 Jam',2090,3634],['Rumah Mewah',1770,3978],['Kos-kosan',2400,3910],['Barak Militer',1285,1195],['Dojo Ninja',560,1262],['Taman Bunga',1755,2142],['Kolam Renang',3800,2445],['Pasar Sayur',3165,1808],['Rumah Adat Bugis',3565,1786],['Gedung CEO',3765,1795],['Pasar Malam',3280,1892],['Rumah Sakit',3130,3012],['Bank',3430,2994],['Bandara',2100,846],['Taman Bermain',3235,3350],['Kolam Pemancingan',3300,2520],['Gunung Ndeso',800,640],['Pemandian Air Panas',570,850],['Pantai',860,2900],['Hutan Kuburan',900,1370],['Persawahan',3470,1395],['Kebun Sawit',3840,2158],['Alun-alun',2200,2342],['Patung Monas',2400,1950],['Stasiun Ndesonesia',2640,4296],['Jalan Raya',2200,4190],['Tank',4975,3482],['Sekolah SMA',2740,882],['Kandang Ayam Fauzi',3345,1082],['Lapangan Tembak',4700,3452],['Landasan Heli',1725,1302],['Pangkalan Ojek',2165,2652]];
+const ZLB=[['Balai Desa',2200,1806],['Gedung DPR',2650,1850],['Istana Merdeka',2050,1990],['Sekolahan',1730,2106],['Masjid',2650,2112],['Gereja',2640,2336],['Kopdes',1700,2606],['City Mall',1780,1862],['Apartemen',2010,2650],['Indomaret',2375,2604],['Warung Kopi (Kafe Outdoor)',2545,2700],['Minimarket',2715,2604],['Dapur MBG',2328,2956],['Warung Sate',2317,3098],['Warung Nasi Goreng',2317,3218],['Kios Isi Ulang Air Galon',2080,2935],['Restoran Mewah',2328,3395],['Kantor Pemadam Kebakaran',2090,3228],['Hotel Mewah Bintang 5',3235,2318],['Kantor Pasukan Khusus',1255,1345],['Stadion Sepak Bola',4730,712],['Bunker',4690,1118],['Samsat',4650,1392],['Tugu Jogja',4780,2290],['Kantor NASA (Astronot)',3500,2318],['Menara Penjaga Gerbang',2322,3925],['Pos Ronda',2065,3930],['Kantor Polisi',2655,3906],['Warung Madura 24 Jam',2090,3634],['Rumah Mewah',1770,3978],['Kos-kosan',2400,3910],['Barak Militer',1285,1195],['Dojo Ninja',560,1262],['Taman Bunga',1755,2142],['Kolam Renang',3800,2445],['Pasar Sayur',3165,1808],['Rumah Adat Bugis',3565,1786],['Gedung CEO',3765,1795],['Pasar Malam',3280,1892],['Rumah Sakit',3130,3012],['Bank',3430,2994],['Bandara',2100,846],['Taman Bermain',3235,3350],['Kolam Pemancingan',3300,2520],['Gunung Ndeso',800,640],['Pemandian Air Panas',570,850],['Pantai',860,2900],['Hutan Kuburan',900,1370],['Persawahan',3470,1395],['Kebun Sawit',3840,2158],['Alun-alun',2200,2342],['Patung Monas',2400,1950],['Stasiun Ndesonesia',2640,4296],['Jalan Raya',2200,4190],['Tank',4975,3482],['Sekolah SMA',2740,882],['Kandang Ayam Fauzi',3345,1082],['Lapangan Tembak',4700,3452],['Landasan Heli',4695,1642],['Pangkalan Ojek',2165,2652]];
 
 /* ===== BANGUNAN BARU 3 ===== */
 function mTank(){const x0=4900,y0=3500;bx(x0,y0+2,150,20,0,16,'#262626');bx(x0,y0+66,150,20,0,16,'#262626');
@@ -874,7 +874,7 @@ bx(x0+10,y0+100,w-20,6,2,10,'#6b6f60');
 [x0+14,x0+w-20].forEach(a=>bx(a,y0+104,6,6,2,34,'#4a3a22',null,null,1));
 bx(x0+8,y0+98,w-16,24,36,5,'#4a5a3a');
 bx(x0+w/2-70,y0+110,140,6,2,14,'#2a2f26',(l,h)=>ft('LAPANGAN LATIHAN TEMBAK',l/2,h-3,7,'#f3dc9a'));[[x0-8,y0-16,w+16,3],[x0-8,y0-16,3,d+36],[x0+w+5,y0-16,3,d+36],[x0-8,y0+d+17,112,3],[x0+w-104,y0+d+17,112,3]].forEach(q=>bx(q[0],q[1],q[2],q[3],0,12,'#8a6a3a',null,null,0))}
-function mHeli(){const x0=1650,y0=1320,w=150,d=150,cx=x0+w/2,cy=y0+d/2;
+function mHeli(){const x0=4620,y0=1660,w=150,d=150,cx=x0+w/2,cy=y0+d/2;
 bx(x0,y0,w,d,0,3,'#4a4d55',null,null,0);
 [[x0+8,y0+8,w-16,3],[x0+8,y0+d-11,w-16,3],[x0+8,y0+8,3,d-16],[x0+w-11,y0+8,3,d-16]].forEach(q=>bx(q[0],q[1],q[2],q[3],3,1,'#f3dc9a',null,null,0));
 bx(cx-26,cy-34,9,68,3,1,'#fff',null,null,0);bx(cx+17,cy-34,9,68,3,1,'#fff',null,null,0);bx(cx-26,cy-4,52,9,3,1,'#fff',null,null,0);
@@ -956,7 +956,7 @@ FI(4596,996,188,150,mBunker);FI(4516,1256,268,190,mSamsat);FI(4742,2162,76,76,mT
 FI(3400,2172,210,150,mNasa);FI(2296,3931,60,60,mMenaraGerbang);
 FI(2258,2850,140,100,mDapurMBG);FI(2262,3020,120,76,mSate);FI(2262,3140,120,76,mNasgor);FI(2030,2860,100,90,mGalon);
 FI(3686,1652,160,114,mCEO);FI(1946,1866,208,110,mIstana);FI(3714,1810,132,10,mSawitSign);
-FI(4900,3500,150,90,mTank);FI(4926,3598,98,6,mTankSign);FI(2600,900,280,100,mSMA);FI(4560,3480,280,130,mTembak);FI(1650,1320,150,150,mHeli);FI(3280,1100,130,90,mKandang);FI(2110,2670,110,50,mOjek);
+FI(4900,3500,150,90,mTank);FI(4926,3598,98,6,mTankSign);FI(2600,900,280,100,mSMA);FI(4560,3480,280,130,mTembak);FI(4620,1660,150,150,mHeli);FI(3280,1100,130,90,mKandang);FI(2110,2670,110,50,mOjek);
 
 IT(2030,1985,2030+1985+10,()=>chr3({x:2030,y:1985,c:'#f4f6fa',hd:'peci',ok:1}));IT(2070,1985,2070+1985+10,()=>chr3({x:2070,y:1985,c:'#f4f6fa',hd:'peci',ok:1}));
 [[1960,1980,'#ff5a7a'],[1962,2040,'#ffd24a'],[2140,1980,'#c9b6ff'],[2138,2040,'#ff9a3a']].forEach(q=>addFB(q[0],q[1],q[2]));
@@ -1084,6 +1084,12 @@ if(z.y>=3984&&z.y<=4026&&Math.abs(z.y-4004)<dist){side='s';idx=sIdx(z.x);dist=Ma
 if(z.x>=374&&z.x<=416&&Math.abs(z.x-396)<dist){side='w';idx=Math.max(0,Math.min(17,Math.floor((z.y-400)/200)));dist=Math.abs(z.x-396)}
 if(z.x>=VX1-26&&z.x<=VX1+30&&Math.abs(z.x-(VX1+4))<dist){side='e';idx=Math.max(0,Math.min(17,Math.floor((z.y-400)/200)));dist=Math.abs(z.x-(VX1+4))}
 return side&&dist<=17?{side:side,idx:idx,dist:dist}:null}
+/* Titan sangat besar: berjalan lurus menerjang bangunan/rumah (tidak mencari lorong
+   sempit), sehingga tidak pernah tersangkut di gang antar-rumah. Pagar tetap
+   dihancurkan lewat logika pagar di luar desa. */
+function titanWalk(z,tx,ty){const dx=tx-z.x,dy=ty-z.y,d=Math.hypot(dx,dy)||1,sp=z.sp;
+  const nx=z.x+dx/d*sp,ny=z.y+dy/d*sp;
+  z.x=Math.max(430,Math.min(VX1-30,nx));z.y=Math.max(430,Math.min(3970,ny));z.m=1}
 /* Zombi biasa hanya memburu manusia/warga. Titan memakai AI bangunan tersendiri. */
 function zNearestHuman(z){
   let best=null,bd=1e9;
@@ -1105,11 +1111,19 @@ function zTitanTarget(z){
   if(!chosen)return null;
   if(z.buildingTarget!==chosen){z.buildingTarget=chosen;z.path=null;z.pathKey=''}
   const q=chosen.box,cx=(q[0]+q[2])/2,cy=(q[1]+q[3])/2;
-  const pts=[];
-  for(const r of [38,70,105,145])pts.push([cx,q[1]-r],[cx,q[3]+r],[q[0]-r,cy],[q[2]+r,cy]);
-  let approach=null,ad=1e9;
-  for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);if(d<ad&&clr(z.x,z.y,pt[0],pt[1])){ad=d;approach=pt}}
-  if(!approach){for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);if(d<ad){ad=d;approach=pt}}}
+  /* PERBAIKAN: titik serang dipilih dari lingkaran TERDEKAT ke bangunan dulu
+     (jarak serang < 48). Sebelumnya semua lingkaran dicampur dan yang dipilih
+     adalah titik terdekat dari Titan, yaitu lingkaran terluar (145). Titan
+     berhenti di titik itu dan tidak pernah cukup dekat untuk menyerang. */
+  let approach=null;
+  for(const r of [36,44,70,105,145]){
+    const pts=[[cx,q[1]-r],[cx,q[3]+r],[q[0]-r,cy],[q[2]+r,cy],[q[0]-r,q[1]-r],[q[2]+r,q[1]-r],[q[0]-r,q[3]+r],[q[2]+r,q[3]+r]];
+    let ad=1e9,pick=null,ad2=1e9,pick2=null;
+    for(const pt of pts){if(bl(pt[0],pt[1]))continue;const d=Math.hypot(pt[0]-z.x,pt[1]-z.y);
+      if(d<ad2){ad2=d;pick2=pt}
+      if(d<ad&&clr(z.x,z.y,pt[0],pt[1])){ad=d;pick=pt}}
+    approach=pick||pick2;
+    if(approach)break}
   return approach?{obj:chosen,x:approach[0],y:approach[1],d:bd}:null
 }
 /* Pencarian jalur grid dipakai saat garis lurus terhalang. Jalur disimpan dan
@@ -1186,14 +1200,14 @@ if(ins){
     /* Titan tidak mengejar warga: satu demi satu menghancurkan semua bangunan. */
     const target=zTitanTarget(z);
     if(target){
-      if(distBox(z.x,z.y,target.obj.box)<48){target.obj.hp=Math.max(0,target.obj.hp-13);z.atk=1;z.m=0;z.path=null;z.pathI=0}
-      else zMoveToward(z,target.x,target.y,z.sp);
+      if(distBox(z.x,z.y,target.obj.box)<56){target.obj.hp=Math.max(0,target.obj.hp-13);z.atk=1;z.m=0;z.path=null;z.pathI=0;z.tStuck=0}
+      else titanWalk(z,(target.obj.box[0]+target.obj.box[2])/2,(target.obj.box[1]+target.obj.box[3])/2)
     }else{
       /* Jika semua rumah habis, Titan tetap bertarung dan menyerang warga
          yang masih sehat sampai pasukan desa mengalahkannya. */
       const human=zNearestHuman(z);
       if(human){if(human.d<34&&z.bite<=0){zHurt(human.obj,'Aduh! Diserang Titan!');z.bite=100;z.atk=1;z.m=0}
-        else zMoveToward(z,human.x,human.y,z.sp)}else z.m=0;
+        else titanWalk(z,human.x,human.y)}else z.m=0;
     }
   }else{
     const target=zNearestHuman(z);
