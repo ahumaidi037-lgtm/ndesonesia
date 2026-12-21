@@ -61,10 +61,15 @@ canvas{width:100%;height:100%;display:block;touch-action:none}
 #gs button:active{background:var(--g);color:#fff}
 #gs button:active small{color:#dfe8d8}
 #gs .av{width:34px;height:34px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:2px solid rgba(0,0,0,.25)}
+body.serang #top,body.serang #wcard,body.serang #zcard,body.serang #fol,body.serang #fab,body.serang #panel,body.serang #nav{visibility:hidden}
+body.serang #joy{opacity:.45}
+#radar{position:absolute;top:8px;right:8px;width:min(46vw,240px);z-index:30;display:none;pointer-events:none;border:2px solid #e0483a;border-radius:10px;background:rgba(8,20,14,.82)}
+body.serang #radar{display:block}
 </style></head><body>
 <!-- CATATAN TETAP (berlaku selamanya): nama warga atau bangunan yang SUDAH ADA jangan pernah dibuat/ditambahkan lagi. Cek daftar warga dan daftar bangunan dulu sebelum menambah. Warga yang request profesi diberi profesi (field "r"); bila nama sudah ada cukup tambahkan profesinya saja. -->
 <div id="top"><div><b>Ndesonesia</b><small>Desa ninja netizen</small></div><div id="pill"><span id="tm"></span></div></div>
 <div id="w"><canvas id="c"></canvas>
+<canvas id="radar" width="480" height="360"></canvas>
 <div id="wcard" class="card"><small>WARGA</small><b id="wTot">0</b><span id="wInfo"></span></div>
 <div id="zcard" class="card"></div>
 <div id="fol" class="card"></div>
@@ -1640,6 +1645,15 @@ if(o.g&&Math.hypot(o.g.x-o.x,o.g.y-o.y)<3)o.g=null;
 if(!o.g&&Math.random()<.02)newGoal(o);
 if(o.g){const ex=o.g.x-o.x,ey=o.g.y-o.y,d=Math.hypot(ex,ey)||1,q=o.x,r=o.y,sp=Math.min(1,d);mv(o,ex/d*sp,ey/d*sp);const mvd=Math.hypot(o.x-q,o.y-r);o.m=mvd>.5;if(mvd<.5){o.st++;if(o.st>6){o.g=null;o.st=0}}else o.st=0}
 if(o.t<=0&&!o.gh&&Math.random()<.0015){o.s=hi[Math.floor(Math.random()*hi.length)];o.t=180}}
+/* Radar serangan: muncul otomatis selama zombi/titan menyerang. */
+function radar(){const on=!!Z.active;document.body.classList.toggle('serang',on);if(!on)return;
+const c=document.getElementById('radar'),g=c.getContext('2d'),S=480/5800,X=v=>(v-100)*S,Y=v=>(v-100)*S+2,
+dot=(a,b,r,col)=>{g.fillStyle=col;g.beginPath();g.arc(Math.max(r,Math.min(480-r,X(a))),Math.max(r,Math.min(360-r,Y(b))),r,0,7);g.fill()};
+g.clearRect(0,0,480,360);g.strokeStyle='#4fae6a';g.lineWidth=3;g.strokeRect(X(400),Y(400),5200*S,3596*S);
+[[436,436],[5548,3944],[2320,3953]].forEach(([a,b])=>{g.fillStyle='#f3dc9a';g.fillRect(X(a)-5,Y(b)-5,10,10)});
+let nz=0,nt=0;Z.list.forEach(z=>{if(z.dead)return;if(z.tt){nt++;dot(z.x,z.y,11+Math.sin(Date.now()/150)*3,'#ff8a1a')}else{nz++;dot(z.x,z.y,5,'#ff3b30')}});
+dot(P.x,P.y,8,'#fff');g.font='bold 24px sans-serif';g.fillStyle='#ff6a5a';g.fillText('Zombi '+nz,12,350);g.fillStyle='#ff9a3a';g.fillText('Titan '+nt,160,350)}
+setInterval(radar,150);
 function loop(){
 let sxv=(K.arrowright||K.d?1:0)-(K.arrowleft||K.a?1:0),syv=(K.arrowdown||K.s?1:0)-(K.arrowup||K.w?1:0);
 if(Math.hypot(jx,jy)>.15){sxv=jx;syv=jy}
