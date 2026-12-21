@@ -1032,13 +1032,8 @@ hipR(x0-6,y0-6,w+12,d+12,h,14,'#0b3d91',6,1);dome(x0+36,y0+32,h+14,20,'#e8ecf2')
 const px=3594,py=2228;cyl(px,py,16,0,3,'#6b6f78');bx(px-14,py-2,6,4,3,22,'#d62b2b',null,null,1);bx(px+8,py-2,6,4,3,22,'#d62b2b',null,null,1);bx(px-2,py+8,4,6,3,22,'#d62b2b',null,null,1);cyl(px,py,8,3,100,'#f4f6fa');cyl(px,py,8.5,40,10,'#d62b2b');cyl(px,py,8.5,70,6,'#0b3d91');cone(px,py,103,8,26,'#d62b2b','#e8553a');
 if(DK>.3){const p=pj(px,py,60);WG.push(p[0],p[1])}}
 function mPos(x0,y0){bx(x0,y0,36,36,0,80,'#8a6a42',(l,hh)=>{x.fillStyle='#3a2a18';x.fillRect(l/2-6,hh-22,12,22);ft('JAGA',l/2,hh-30,7,'#f3dc9a')},null,0);for(const [a,b] of [[0,0],[31,0],[0,31],[31,31]])bx(x0+a,y0+b,5,5,80,44,'#5a4a2a',null,null);bx(x0-4,y0-4,44,44,124,8,'#7a2a20',null,null)}
-function mMenaraGerbang(){const x0=2302,y0=3935,s=36,br=(l,hh)=>{x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=1;for(let k=1;k<9;k++){x.beginPath();x.moveTo(0,k*hh/9);x.lineTo(l,k*hh/9);x.stroke()}};
-bx(x0,y0,s,s,0,88,'#9a8f80',(l,hh)=>{br(l,hh);x.fillStyle='#4a3a2a';x.fillRect(l/2-6,hh-22,12,22);ft('JAGA',l/2,hh-26,7,'#f3dc9a')},(l,hh)=>br(l,hh),0);
-bx(x0-12,y0-12,s+24,s+24,88,4,'#6b4a22');
-bx(x0-8,y0-8,s+16,s+16,92,34,'#d9d2bc',(l,hh)=>{for(let k=0;k<3;k++)win3(6+k*17,6,12,16)},(l,hh)=>{for(let k=0;k<3;k++)win3(6+k*17,6,12,16)},1);
-hipR(x0-12,y0-12,s+24,s+24,126,26,'#8a3a2a',4,1);
-bx(x0+s/2-2,y0+s/2-2,4,4,152,12,'#555',null,null,1);
-const L0=pj(x0+s/2,y0+s/2,166);x.fillStyle=DK>.3?'#fff7c0':'#cfd4de';x.beginPath();x.arc(L0[0],L0[1],Math.max(2,4*S3),0,7);x.fill();
+function mMenaraGerbang(){const x0=2298,y0=3931,w=44;bx(x0,y0,w,w,0,96,'#8a6a42',(l,hh)=>{x.fillStyle='#3a2a18';x.fillRect(l/2-6,hh-22,12,22);ft('JAGA',l/2,hh-30,7,'#f3dc9a')},null,0);for(const [a,b] of [[0,0],[w-5,0],[0,w-5],[w-5,w-5]])bx(x0+a,y0+b,5,5,96,44,'#5a4a2a',null,null);bx(x0-4,y0-4,w+8,w+8,140,8,'#7a2a20',null,null)
+bx(x0+w/2-2,y0+w/2-2,4,4,148,14,'#555',null,null,1);const s=w;const L0=pj(x0+s/2,y0+s/2,166);x.fillStyle=DK>.3?'#fff7c0':'#cfd4de';x.beginPath();x.arc(L0[0],L0[1],Math.max(2,4*S3),0,7);x.fill();
 if(DK>.3){const tx=2200+Math.sin(TT*.8)*80,T0=pj(tx-14,3960,0),T1=pj(tx+14,3960,0);x.save();x.globalCompositeOperation='lighter';x.fillStyle='rgba(255,240,170,.2)';x.beginPath();x.moveTo(L0[0],L0[1]);x.lineTo(T0[0],T0[1]);x.lineTo(T1[0],T1[1]);x.closePath();x.fill();x.restore();WG.push(L0[0],L0[1])}}
 function loopPos(s,hx,hy,r){const cx=3000,cy=2200,L1=2*(hx-r),L2=2*(hy-r),A=Math.PI*r/2,T=2*L1+2*L2+4*A;s=((s%T)+T)%T;
 if(s<L1)return{x:cx-hx+r+s,y:cy-hy,a:0};s-=L1;
@@ -1567,11 +1562,11 @@ else{best.b.hp=Math.min(best.b.max,best.b.hp+3);if(best.b.hp>=best.b.max)Z.fixes
 return true}
 function kiteFrom(o,b,sp){const dx=o.x-b.x,dy=o.y-b.y,d=Math.hypot(dx,dy)||1,ux=dx/d,uy=dy/d,q=o.x,r=o.y;mv(o,ux*sp,uy*sp);if(Math.hypot(o.x-q,o.y-r)<sp*.4){mv(o,-uy*sp,ux*sp);if(Math.hypot(o.x-q,o.y-r)<sp*.4)mv(o,uy*sp,-ux*sp)}o.m=1;o.g=null}
 /* Sniper menara (Kenzie): berdiri di atas Menara Penjaga Gerbang, menembak zombi dan Titan jarak jauh. */
-const TW={x:2314,y:3958,z:160};
-function snipeShoot(o,z){o.fl=5;const hit=Math.random()<.95;Z.bul.push({x0:o.x,y0:o.y,z0:(o.zz||160)-2,x1:z.x,y1:z.y,t:9,h:hit});if(hit){z.hp-=z.tt?14:5;z.hit=8;if(z.hp<=0&&!z.dead){z.dead=1;z.dt=0;Z.kills++;if(z.tt){Z.msg='🎉 TITAN TUMBANG!';Z.msgT=360}}}if(o.t<=0&&Math.random()<.25){o.s=['Satu tembakan!','Kena!','Rasakan ini, Titan!'][Math.floor(Math.random()*3)];o.t=80}}
+const TW={x:2333,y:3940,z:96};
+function snipeShoot(o,z){o.fl=5;const hit=Math.random()<.95;Z.bul.push({x0:o.x,y0:o.y,z0:(o.zz||96)-2,x1:z.x,y1:z.y,t:9,h:hit});if(hit){z.hp-=z.tt?14:5;z.hit=8;if(z.hp<=0&&!z.dead){z.dead=1;z.dt=0;Z.kills++;if(z.tt){Z.msg='🎉 TITAN TUMBANG!';Z.msgT=360}}}if(o.t<=0&&Math.random()<.25){o.s=['Satu tembakan!','Kena!','Rasakan ini, Titan!'][Math.floor(Math.random()*3)];o.t=80}}
 /* Menara penjaga: Riski di Menara Penjaga Gerbang, penjaga pagar di dua sudut berseberangan. */
-const PTW=[{x:436,y:436,z:80},{x:5548,y:3944,z:80}],GTW={x:2338,y:3970,z:96};
-function postOf(o){if(o.post!==undefined)return o.post;const r=o.r||'';o.post=/penjaga gerbang/i.test(r)?GTW:/penjaga pagar/i.test(r)?PTW[N.filter(q=>q.post&&PTW.includes(q.post)).length%2]:null;return o.post}
+const PTW=[{x:436,y:436,z:80},{x:5548,y:3944,z:80}],GTW={x:2320,y:3953,z:96};
+function postOf(o){if(o.post!==undefined)return o.post;const r=o.r||'';o.post=/kampung/i.test(r)?null:/penjaga gerbang/i.test(r)?GTW:/penembak zombi/i.test(r)?PTW[0]:/penjaga pagar/i.test(r)?PTW[1]:null;return o.post}
 function snipeAI(o){const t=o.post||TW,R2=o.post?1400:780;o.zz=t.z;o.m=0;o.g=null;if(Math.hypot(o.x-t.x,o.y-t.y)>2){o.x=t.x;o.y=t.y}
 let b=null,bd=1e9;for(const z of Z.alive){const d=Math.hypot(z.x-o.x,z.y-o.y),sc=z.tt?d-300:d;if(d<R2&&sc<bd){bd=sc;b=z}}
 if(b){o.cd=(o.cd||0)-1;if(o.cd<=0){snipeShoot(o,b);o.cd=70+Math.random()*40}}
@@ -1587,7 +1582,7 @@ if(o===N[0]&&kadesAI(o))return true;
 if(o.sh){if(!Z.alive.length&&--o.shT<=0){o.sh=0;Z.shn=Math.max(0,Z.shn-1);o.x=BKD.x+(Math.random()-.5)*40;o.y=BKD.y+22;unstick(o)}return true}
 if(o.hurt>0){o.m=0;o.g=null;o.hurtT=(o.hurtT||0)+1;return true}
 const f=fgOf(o);
-if(o!==P&&postOf(o)){if(!/kampung/i.test(o.r)||Z.alive.length)return snipeAI(o);if(o.zz){o.zz=0;unstick(o)}}
+if(o!==P&&postOf(o)){return snipeAI(o)}
 if(f==6)return snipeAI(o);
 if(f==4){if(medicAI(o))return true;return Z.alive.length?fleeNear(o,230):false}
 if(f==5){if(builderAI(o))return true;return Z.alive.length?fleeNear(o,120):false}
